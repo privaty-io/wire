@@ -1,0 +1,24 @@
+node_modules/
+.turbo/
+
+# Output
+dist/
+/bin/
+# A copy of the specification that a pack makes, to publish it with the package.
+/packages/wire-query/wire-format.md
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Vitest
+.vitest/
+
+# OS
+.DS_Store
+Thumbs.db

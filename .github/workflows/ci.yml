@@ -1,0 +1,48 @@
+# The gates of AGENTS.md, on every push.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: Format, types, tests, build and lint
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          # The module has no dependencies, and so no go.sum to key a cache by.
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm fmt:check
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      # A run with warnings exits with 0 by itself, and the gate is no warnings.
+      - run: pnpm exec oxlint --deny-warnings *.config.ts scripts
+      - run: pnpm exec turbo run lint -- --deny-warnings
+      - run: go vet ./query/...
+      # What a publish would send, installed into a project outside the workspace.
+      - run: pnpm packed

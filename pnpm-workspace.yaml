@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+
+# A version must have been on the registry for seven days before it can be installed (minutes).
+minimumReleaseAge: 10080
+# The family's own packages are installed as soon as they are published.
+minimumReleaseAgeExclude:
+  - "@privaty/*"
+
+# Versions shared by more than one workspace manifest.
+catalog:
+  "@types/node": ^24.19.1
+  publint: ^0.3.25
+  typescript: ^6.0.3
+  valibot: ^1.5.0
+  vitest: ^5.1.1

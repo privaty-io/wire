@@ -1,0 +1,37 @@
+{
+  "name": "privaty-wire",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "check": "tsc -p scripts && turbo run check && go build ./query/...",
+    "test": "vitest run && go test ./query/...",
+    "test:watch": "vitest",
+    "lint": "oxlint *.config.ts scripts && turbo run lint && go vet ./query/...",
+    "fmt": "oxfmt && gofmt -l -w query",
+    "fmt:check": "oxfmt --check && test -z \"$(gofmt -l query)\"",
+    "packed": "node scripts/packed.ts",
+    "release": "node scripts/release.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2008",
+    "turbo": "^2.11.13",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": ">=24",
+      "onFail": "error"
+    }
+  }
+}
